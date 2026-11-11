@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseTV – Streaming en vivo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#/" aria-label="Inicio">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 12h4l3-8 4 16 3-8h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>PulseTV</span>
+  </a>
+  <nav class="topnav">
+    <a href="#/" data-nav="home">Inicio</a>
+    <a href="#/explorar" data-nav="explore">Explorar</a>
+    <a href="#/estado" data-nav="estado">Funciones</a>
+  </nav>
+  <form class="search" id="searchForm" role="search">
+    <input id="searchInput" type="search" placeholder="Buscar canales o categorías" autocomplete="off">
+    <button aria-label="Buscar">🔍</button>
+  </form>
+  <div class="top-actions" id="topActions"></div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main id="view"></main>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<dialog id="authDialog">
+  <form class="auth" id="authForm">
+    <h3 id="authTitle">Iniciar sesión</h3>
+    <label>Usuario<input id="authUser" type="text" placeholder="tu_usuario" autocomplete="username" required></label>
+    <label>Contraseña<input id="authPass" type="password" placeholder="mínimo 6 caracteres" autocomplete="current-password" required></label>
+    <p class="err small" id="authErr"></p>
+    <p class="muted small">Prototipo: las cuentas se guardan solo en este navegador.</p>
+    <div class="row">
+      <button type="button" class="btn ghost" id="authSwitch">Crear cuenta</button>
+      <button type="button" class="btn ghost" id="authCancel">Cancelar</button>
+      <button class="btn primary" id="authSubmit">Entrar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
